@@ -33,6 +33,8 @@
   .offer .per b { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .offer .per small { display: block; font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .offer .go { grid-column: 1 / -1; font-size: 12.5px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+  .quick { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; }
+  .quick a { color: var(--accent); text-decoration: none; }
   .shelf { margin: 14px 0 0; font-size: 13.5px; font-weight: 700; }
   .shelf a { color: var(--accent); text-decoration: none; }
   .offer .calc { grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-top: 2px; }
@@ -68,6 +70,7 @@
   <div class="grp"><p class="grp-l">ブランド</p><div class="seg" id="brands"></div></div>
 
   <div class="res-h"><h2 id="res-title">安い順</h2><span id="res-count"></span></div>
+  <p class="quick" id="quick"></p>
   <ol class="offers" id="offers"></ol>
 
   <p class="shelf" id="shelf"></p>
@@ -190,6 +193,8 @@
     var SHELF = { omutsu: ["1800012917409141", "サイズ別・今日の最安（送料込み）の棚"], milk: ["1800012917414701", "粉ミルク 100gあたり最安メモの棚"] }[st.cat];
     $("shelf").innerHTML = SHELF ? '<a href="https://room.rakuten.co.jp/yorupapa_night/collection/' + SHELF[0] + '" target="_blank" rel="noopener sponsored">楽天ROOM の' + SHELF[1] + ' →</a>' : "";
     var e = encodeURIComponent(q);
+    // 11/30 ユーザー「一回もクリックされていないぞ」: Amazon の検索は下の「ほかの店」に埋もれていた。一覧のすぐ上に、同じ条件の検索を1行（値段は出さない）
+    $("quick").innerHTML = '<a href="https://www.amazon.co.jp/s?k=' + e + (AMZ_TAG ? "&tag=" + AMZ_TAG : "") + '" target="_blank" rel="noopener sponsored">Amazon で同じ条件をさがす（価格はリンク先で）→</a>';
     $("links").innerHTML = [
       ["Amazon", "https://www.amazon.co.jp/s?k=" + e + (AMZ_TAG ? "&tag=" + AMZ_TAG : "")],
       ["Yahoo!ショッピング", "https://shopping.yahoo.co.jp/search?p=" + e],
