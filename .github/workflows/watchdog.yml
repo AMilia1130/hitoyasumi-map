@@ -1,0 +1,21 @@
+name: watchdog
+on:
+  schedule: [{cron: "*/30 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: read, issues: write}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}", OWNER: "${{ github.repository_owner }}"}
+        run: |
+          u=$(jq -r .updated data/prices.json)
+          h=$(( ($(date +%s) - $(TZ=Asia/Tokyo date -d "$u" +%s)) / 3600 ))
+          gh label create watchdog -c B60205 -f >/dev/null
+          n=$(gh issue list -l watchdog -s open --json number -q '.[0].number')
+          if [ $h -ge 3 ] && [ -z "$n" ]; then
+            gh issue create -l watchdog -t "自動運用が止まっています（最終更新 $u）" -b "@$OWNER 値段が${h}時間更新されていません。PCの電源・ネット・Claude Codeを確かめてください。戻れば自動で閉じます。"
+          elif [ $h -lt 3 ] && [ -n "$n" ]; then
+            gh issue close "$n" -c "更新が戻りました（$u）"
+          fi
