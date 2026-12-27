@@ -24,3 +24,17 @@
   function add() { document.body.appendChild(bar); }
   if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
 })();
+
+/* 年末年始（12/28〜1/4）だけ、駅・区市町村のページ（s/・area/）の頭に出すお知らせ。並んでいる時間はふだんの時間なので。
+   地図の画面は app.js の seasonNote が出す。休みの日は 2026-12-28 に区の公式ページで確認（杉並区・板橋区・江東区） */
+(function () {
+  "use strict";
+  var d = new Date(), k = (d.getMonth() + 1) * 100 + d.getDate();
+  if (k > 104 && k < 1228 || !/\/(s|area)\//.test(location.pathname)) return;
+  var lead = document.querySelector(".lead");
+  if (!lead) return;
+  var p = document.createElement("p");
+  p.style.cssText = "margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#FFF1D6;color:#2A2522;font-size:13.5px;line-height:1.6";
+  p.innerHTML = "<b>年末年始は、休みの所が多いです。</b>児童館・子育てひろば・区や市の施設は、12/29〜1/3 はほとんどが休みです。お店も時間が変わります。行く前に公式の案内をたしかめてください。";
+  lead.insertAdjacentElement("afterend", p);
+})();

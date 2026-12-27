@@ -229,12 +229,19 @@
     map.setView([35.676, 139.70], 11.5, { animate: false });
     renderHello();
   }
+  /* 年末年始（12/28〜1/4）だけ出すお知らせ。カードの「時間」はふだんの時間なので、この間は当てにならない。
+     児童館の休み: 杉並区 12/28〜1/4・板橋区・江東区 12/29〜1/3・世田谷区 年末年始（2026-12-28 に区の公式ページで確認） */
+  function seasonNote() {
+    var d = new Date(), k = (d.getMonth() + 1) * 100 + d.getDate();
+    if (k > 104 && k < 1228) return "";
+    return '<p class="season"><b>年末年始は、休みの所が多いです</b>児童館・子育てひろば・区や市の施設は、12/29〜1/3 はほとんどが休みです。お店も時間が変わります。行く前に公式の案内をたしかめてください。</p>';
+  }
   function renderHello(msg) {
     st.view = "hello"; sheet.className = "sheet";
     if (!wide.matches) setSnap(1, true);
     pins.clearLayers(); markers = {};
     var count = st.ready ? "東京都内 " + st.places.length.toLocaleString() + " か所" : st.failed ? "" : "データを読みこんでいます…";
-    body.innerHTML = '<div class="hello"><h2>いま、どこにいますか？</h2><p>近くの授乳室・おむつ替え・ミルクのお湯をすぐ出します。' + (count ? "<br>" + count : "") + "</p>" +
+    body.innerHTML = '<div class="hello"><h2>いま、どこにいますか？</h2><p>近くの授乳室・おむつ替え・ミルクのお湯をすぐ出します。' + (count ? "<br>" + count : "") + "</p>" + seasonNote() +
       '<button class="big" id="big-loc" type="button">' + I.pin + "現在地の近くをさがす</button>" +
       '<div class="areas">' + AREAS.map(function (a, i) { return '<button type="button" data-a="' + i + '">' + a[0] + "</button>"; }).join("") +
       '<a class="more-areas" href="areas.html">ほかの駅・区市町村 →</a></div>' +
@@ -260,6 +267,7 @@
       (st.results.length ? '<button class="toggle" id="toggle" type="button">' + (st.snap >= 2 ? "地図を見る" : "一覧を広げる") + "</button>" : "") + "</div>";
     if (!names.length) html += '<p class="note">上の「授乳」「おむつ替え」などから、さがしたいものを選んでください。</p>';
     else if (!st.results.length) html += '<p class="note">' + fmt(RADII[RADII.length - 1]) + "以内には見つかりませんでした。さがしたいものを足すか、場所を変えてみてください。</p>";
+    if (st.results.length) html += seasonNote();
     html += '<ol class="cards" id="cards">' + st.results.map(function (p) {
       var n = mainNeed(p);
       var ph = pic(p);
