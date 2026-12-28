@@ -132,6 +132,8 @@ a { color: var(--accent); }
 .season { margin: 0 18px 12px; padding: 10px 14px; border-radius: 14px; background: #FFF1D6; color: var(--ink); font-size: 13px; line-height: 1.55; }
 .season b { display: block; font-size: 13.5px; }
 .hello .season { margin: 0 0 12px; color: var(--ink); font-size: 13px; }
+.hello .season.care { margin: 14px 0 12px; }
+.season a { color: #B4391F; font-weight: 700; white-space: nowrap; }
 
 /* くわしく */
 .detail { padding: 0 18px 8px; }

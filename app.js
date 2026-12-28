@@ -236,6 +236,12 @@
     if (k > 104 && k < 1228) return "";
     return '<p class="season"><b>年末年始は、休みの所が多いです</b>児童館・子育てひろば・区や市の施設は、12/29〜1/3 はほとんどが休みです。お店も時間が変わります。行く前に公式の案内をたしかめてください。</p>';
   }
+  /* 同じ期間だけ、休みの日に子どもの具合が悪くなったときの電話。東京都の公式ページで 2026-12-28 に確認
+     https://www.fukushi.metro.tokyo.lg.jp/kodomo/sodan/k_soudan （土日祝・年末年始は 8時〜翌朝8時。#7119 は24時間） */
+  function seasonCare() {
+    if (!seasonNote()) return "";
+    return '<p class="season care"><b>休みの日に、子どもの具合が悪くなったら</b>#8000 は、病院に行くか迷ったときに、看護師や保健師に聞ける電話です。東京都は、年末年始は朝8時から翌朝8時まで。つながらない電話からは 03-5285-8898。救急車を呼ぶか迷ったら #7119（24時間）。<a href="https://www.fukushi.metro.tokyo.lg.jp/kodomo/sodan/k_soudan" target="_blank" rel="noopener">東京都の案内を見る</a></p>';
+  }
   function renderHello(msg) {
     st.view = "hello"; sheet.className = "sheet";
     if (!wide.matches) setSnap(1, true);
@@ -244,7 +250,7 @@
     body.innerHTML = '<div class="hello"><h2>いま、どこにいますか？</h2><p>近くの授乳室・おむつ替え・ミルクのお湯をすぐ出します。' + (count ? "<br>" + count : "") + "</p>" + seasonNote() +
       '<button class="big" id="big-loc" type="button">' + I.pin + "現在地の近くをさがす</button>" +
       '<div class="areas">' + AREAS.map(function (a, i) { return '<button type="button" data-a="' + i + '">' + a[0] + "</button>"; }).join("") +
-      '<a class="more-areas" href="areas.html">ほかの駅・区市町村 →</a></div>' +
+      '<a class="more-areas" href="areas.html">ほかの駅・区市町村 →</a></div>' + seasonCare() +
       '<a class="price-link" href="omutsu.html"><b>おむつ・ミルクの値段くらべ</b><span>1枚あたり・100gあたりで安い順に</span></a>' +
       '<a class="price-link" href="money.html"><b>子育てのお金・制度と安全</b><span>018サポート・医療費控除・育休の上乗せ・冬のSIDS</span></a>' +
       '<a class="shelf-link" href="https://room.rakuten.co.jp/yorupapa_night/collection/1800012917458221" target="_blank" rel="noopener sponsored">はじめてのお出かけの持ち物（楽天ROOM）→</a></div>' +

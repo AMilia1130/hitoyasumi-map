@@ -35,6 +35,8 @@
   if (!lead) return;
   var p = document.createElement("p");
   p.style.cssText = "margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#FFF1D6;color:#2A2522;font-size:13.5px;line-height:1.6";
-  p.innerHTML = "<b>年末年始は、休みの所が多いです。</b>児童館・子育てひろば・区や市の施設は、12/29〜1/3 はほとんどが休みです。お店も時間が変わります。行く前に公式の案内をたしかめてください。";
+  p.innerHTML = "<b>年末年始は、休みの所が多いです。</b>児童館・子育てひろば・区や市の施設は、12/29〜1/3 はほとんどが休みです。お店も時間が変わります。行く前に公式の案内をたしかめてください。" +
+    "<br><b>休みの日に、子どもの具合が悪くなったら</b> #8000（東京都は、年末年始は朝8時から翌朝8時まで。看護師や保健師に相談できます）。" +
+    '<a href="https://www.fukushi.metro.tokyo.lg.jp/kodomo/sodan/k_soudan" target="_blank" rel="noopener">東京都の案内を見る</a>';
   lead.insertAdjacentElement("afterend", p);
 })();
